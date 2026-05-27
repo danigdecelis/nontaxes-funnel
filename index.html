@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Fiscalidad Crypto | NonTaxes</title>
+  <meta name="description" content="Calcula lo que le debes a Hacienda por tus operaciones con criptoactivos. Herramienta gratuita de NonTaxes, especialistas en fiscalidad crypto en España.">
+  <meta property="og:title" content="Calculadora de Fiscalidad Crypto | NonTaxes">
+  <meta property="og:description" content="Calcula lo que le debes a Hacienda por tus operaciones con criptoactivos. Herramienta gratuita de NonTaxes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danigdecelis.github.io/nontaxes-funnel/">
+  <link rel="icon" type="image/jpeg" href="https://nontaxes.com/wp-content/uploads/2023/03/NonTaxes-e1678131889243.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0C1115;
+      --navy-mid:   #141B22;
+      --blue:       #2F5496;
+      --blue-light: #3A6AC4;
+      --gold:       #A28A60;
+      --gold-light: #C4AA7A;
+      --gold-tint:  rgba(162, 138, 96, 0.08);
+      --gold-border:rgba(162, 138, 96, 0.25);
+      --text-dark:  #1A1A2E;
+      --text-body:  #4A4A5A;
+      --text-muted: #8A8A9A;
+      --off-white:  #F5F4F0;
+      --white:      #FFFFFF;
+      --light-gray: #EDEDED;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-body);
+      background: var(--white);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(12, 17, 21, 0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(162, 138, 96, 0.2);
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 40px;
+      border-radius: 4px;
+    }
+    .nav-cta {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 140px 40px 100px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(47, 84, 150, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 800px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 580px;
+    }
+
+    /* EMAIL FORM */
+    .email-gate {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 40px;
+      max-width: 540px;
+    }
+    .email-gate-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .email-gate-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.35); }
+    .form-input:focus { border-color: var(--gold); }
+    .form-submit {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      border-radius: 6px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-transform: uppercase;
+    }
+    .form-submit:hover { background: var(--gold-light); }
+    .form-privacy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* CREDIBILITY BAR */
+    .credibility {
+      background: var(--navy-mid);
+      border-bottom: 1px solid rgba(162,138,96,0.15);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cred-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-right: 8px;
+    }
+    .cred-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--gold-border);
+      border-radius: 3px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.5px;
+    }
+
+    /* SECTION COMMON */
+    .section {
+      padding: 90px 40px;
+    }
+    .section-inner {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .section.bg-white { background: var(--white); }
+    .section.bg-off { background: var(--off-white); }
+    .section.bg-dark { background: var(--navy); }
+    .section.bg-light { background: var(--light-gray); }
+
+    h2 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+    .section.bg-white h2, .section.bg-off h2 { color: var(--text-dark); }
+    .section.bg-dark h2 { color: var(--white); }
+
+    .intro-text {
+      font-size: 17px;
+      line-height: 1.75;
+      margin-top: 20px;
+      max-width: 640px;
+    }
+    .section.bg-white .intro-text, .section.bg-off .intro-text { color: var(--text-body); }
+    .section.bg-dark .intro-text { color: rgba(255,255,255,0.7); }
+
+    /* PROBLEM SECTION */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .problem-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 10px;
+      padding: 32px;
+      border-left: 3px solid var(--blue);
+    }
+    .problem-card h3 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .problem-card p {
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    /* WHAT YOU GET */
+    .magnet-box {
+      background: var(--gold-tint);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 48px;
+      margin-top: 48px;
+    }
+    .magnet-box-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .magnet-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 24px;
+    }
+    .magnet-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .magnet-desc {
+      font-size: 15px;
+      color: var(--text-body);
+    }
+    .magnet-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .magnet-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .magnet-check {
+      width: 22px;
+      height: 22px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .magnet-check svg { width: 12px; height: 12px; }
+    .magnet-item-text {
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* FOR WHO */
+    .who-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .who-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .who-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    .who-item p { font-size: 14px; color: var(--text-dark); font-weight: 500; line-height: 1.5; }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 60px;
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .stat-item {
+      padding: 36px 32px;
+      border-right: 1px solid var(--gold-border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    /* AUTHORITY */
+    .authority-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+      align-items: start;
+    }
+    .authority-text h3 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .authority-text p {
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .authority-logo img {
+      max-width: 180px;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 24px;
+    }
+    .authority-spec {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .spec-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .spec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .spec-text { font-size: 14px; color: var(--text-body); }
+
+    /* TESTIMONIAL / SOCIAL PROOF */
+    .proof-box {
+      background: var(--off-white);
+      border-radius: 10px;
+      padding: 36px 40px;
+      border-left: 4px solid var(--gold);
+      margin-top: 40px;
+    }
+    .proof-quote {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .proof-attribution {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    /* SECOND CTA SECTION */
+    .cta-section {
+      background: var(--navy);
+      padding: 100px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(162,138,96,0.2);
+    }
+    .cta-section h2 { color: var(--white); margin-bottom: 16px; }
+    .cta-section p { color: rgba(255,255,255,0.65); font-size: 17px; margin-bottom: 48px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-form {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .cta-form-row {
+      display: flex;
+      gap: 12px;
+    }
+    .cta-form .form-input {
+      flex: 1;
+    }
+    .cta-form .form-submit {
+      white-space: nowrap;
+      width: auto;
+      padding: 16px 28px;
+    }
+    .cta-form .form-privacy { margin-top: 10px; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      padding: 40px;
+      border-top: 1px solid rgba(162,138,96,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo img { height: 32px; border-radius: 3px; }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      width: 100%;
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* URGENCY BANNER */
+    .urgency-bar {
+      background: var(--blue);
+      padding: 14px 40px;
+      text-align: center;
+    }
+    .urgency-bar p {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.3px;
+    }
+    .urgency-bar span { color: rgba(255,255,255,0.8); font-weight: 400; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .hero { padding: 120px 24px 80px; }
+      .email-gate { padding: 28px 24px; }
+      .section { padding: 60px 24px; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .magnet-items { grid-template-columns: 1fr; }
+      .who-list { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--gold-border); }
+      .stat-item:last-child { border-bottom: none; }
+      .authority-grid { grid-template-columns: 1fr; }
+      .cta-form-row { flex-direction: column; }
+      .cta-form .form-submit { width: 100%; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .credibility { padding: 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="https://nontaxes.com" target="_blank" rel="noopener">
+      <img src="https://nontaxes.com/wp-content/uploads/2023/03/NonTaxes-e1678131889243.jpg" alt="NonTaxes Logo">
+    </a>
+    <a class="nav-cta" href="#calcular">Obtener la Calculadora</a>
+  </nav>
+
+  <!-- URGENCY BAR -->
+  <div class="urgency-bar">
+    <p>La AEAT ha multiplicado los requerimientos sobre criptoactivos. <span>Comprueba tu situacion fiscal antes de que te contacten ellos.</span></p>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="section-label">Herramienta gratuita para inversores</span>
+      <h1>
+        Cuanto le debes a Hacienda<br>
+        por tus <em>criptomonedas</em>
+      </h1>
+      <p class="hero-sub">
+        La calculadora de fiscalidad crypto que usan los inversores en Espana para estimar su obligacion con la AEAT antes de que llegue la sorpresa. Gratis, en menos de 5 minutos.
+      </p>
+
+      <div class="email-gate" id="calcular">
+        <p class="email-gate-title">Accede a la Calculadora Gratis</p>
+        <p class="email-gate-sub">Introduce tu email y te la enviamos al instante. Sin compromiso.</p>
+        <form class="form-row" onsubmit="handleSubmit(event)">
+          <input class="form-input" type="text" placeholder="Tu nombre" required>
+          <input class="form-input" type="email" placeholder="Tu email" required>
+          <button class="form-submit" type="submit">Calcular Ahora, Gratis</button>
+        </form>
+        <p class="form-privacy">Sin spam. Solo la calculadora y contenido util sobre fiscalidad crypto. Cancela cuando quieras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIBILITY BAR -->
+  <div class="credibility">
+    <span class="cred-label">Especialistas en</span>
+    <span class="cred-tag">Criptoactivos</span>
+    <span class="cred-tag">Fiscalidad Digital</span>
+    <span class="cred-tag">Reglamento MiCA</span>
+    <span class="cred-tag">AEAT</span>
+    <span class="cred-tag">Tokenizacion de Activos</span>
+    <span class="cred-tag">Derecho Blockchain</span>
+  </div>
+
+  <!-- PROBLEM SECTION -->
+  <section class="section bg-off">
+    <div class="section-inner">
+      <span class="section-label">El problema</span>
+      <h2>Hacienda ya sabe cuanto crypto tienes.<br>La pregunta es si tu lo sabes tambien.</h2>
+      <p class="intro-text">
+        Desde 2022, la AEAT cruza los datos de los exchanges con las declaraciones de la Renta. Los requerimientos a inversores en criptoactivos se han multiplicado cada ano. Muchos inversores declaran mal porque no saben como calcular las ganancias y perdidas patrimoniales, que operaciones tributan, o como aplicar las nuevas normas de MiCA a su situacion.
+      </p>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h3>No saber cuanto se debe</h3>
+          <p>Compraventas, staking, DeFi, NFTs... cada tipo de operacion tiene un tratamiento fiscal distinto. Calcular mal equivale a declarar de menos, y eso tiene penalizaciones.</p>
+        </div>
+        <div class="problem-card">
+          <h3>Esperar a que llegue el requerimiento</h3>
+          <p>La AEAT no avisa con tiempo. Cuando llega la carta, ya hay intereses de demora y el margen para planificar ha desaparecido. La regularizacion voluntaria siempre sale mas barata.</p>
+        </div>
+        <div class="problem-card">
+          <h3>Herramientas genericas que no entienden MiCA</h3>
+          <p>La mayoria de calculadoras online no incorporan los cambios regulatorios de 2024-2025. El resultado es estimaciones incorrectas sobre operaciones que ya tienen nuevas obligaciones.</p>
+        </div>
+        <div class="problem-card">
+          <h3>Perder deducciones por desconocimiento</h3>
+          <p>Las perdidas en crypto pueden compensarse con ganancias de otros activos. Muchos inversores no aplican esta compensacion correctamente y pagan mas de lo que les corresponde.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="section bg-white">
+    <div class="section-inner">
+      <span class="section-label">Lo que recibes</span>
+      <h2>La Calculadora de Fiscalidad Crypto de NonTaxes</h2>
+      <p class="intro-text">
+        Una herramienta interactiva desarrollada por el equipo de NonTaxes para que puedas estimar tu obligacion fiscal con la AEAT antes de la campana de la Renta, identificar errores que podrian costarte dinero, y saber exactamente que debes reportar.
+      </p>
+
+      <div class="magnet-box">
+        <div class="magnet-box-header">
+          <div class="magnet-icon">📊</div>
+          <div>
+            <p class="magnet-title">Calculadora de Fiscalidad Crypto</p>
+            <p class="magnet-desc">Herramienta interactiva para inversores en criptoactivos en Espana</p>
+          </div>
+        </div>
+
+        <div class="magnet-items">
+          <div class="magnet-item">
+            <div class="magnet-check">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="magnet-item-text">Calculo de ganancias y perdidas patrimoniales por tipo de operacion</p>
+          </div>
+          <div class="magnet-item">
+            <div class="magnet-check">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="magnet-item-text">Tratamiento de staking, DeFi, NFTs y airdrops segun la AEAT</p>
+          </div>
+          <div class="magnet-item">
+            <div class="magnet-check">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="magnet-item-text">Cuadro de declaracion listo para tu Renta 2025-2026</p>
+          </div>
+          <div class="magnet-item">
+            <div class="magnet-check">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="magnet-item-text">Reglas de compensacion de perdidas con ganancias de otros activos</p>
+          </div>
+          <div class="magnet-item">
+            <div class="magnet-check">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="magnet-item-text">Novedades MiCA 2025 y como afectan a tu situacion fiscal</p>
+          </div>
+          <div class="magnet-item">
+            <div class="magnet-check">
+              <svg viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="magnet-item-text">Los 5 errores mas comunes al declarar crypto y como evitarlos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR WHO -->
+  <section class="section bg-off">
+    <div class="section-inner">
+      <span class="section-label">Es para ti si</span>
+      <h2>Quien deberia usar esta calculadora</h2>
+
+      <div class="who-list">
+        <div class="who-item">
+          <div class="who-bullet"></div>
+          <p>Tienes inversiones en Bitcoin, Ethereum u otras criptomonedas y no sabes con exactitud cuanto debes declarar este ano</p>
+        </div>
+        <div class="who-item">
+          <div class="who-bullet"></div>
+          <p>Has realizado operaciones de staking, yield farming o DeFi y no tienes claro como tributan segun la normativa espanola</p>
+        </div>
+        <div class="who-item">
+          <div class="who-bullet"></div>
+          <p>Eres autonomo o empresario con criptoactivos y necesitas saber que obligaciones adicionales tienes bajo el reglamento MiCA</p>
+        </div>
+        <div class="who-item">
+          <div class="who-bullet"></div>
+          <p>Has recibido un requerimiento de la AEAT o quieres regularizar tu situacion antes de que llegue cualquier inspeccion</p>
+        </div>
+        <div class="who-item">
+          <div class="who-bullet"></div>
+          <p>Operaste con NFTs, recibiste airdrops o minaste criptomonedas y no sabes si eso genera obligaciones fiscales en Espana</p>
+        </div>
+        <div class="who-item">
+          <div class="who-bullet"></div>
+          <p>Quieres asegurarte de que no dejas deducciones sobre la mesa y pagas exactamente lo que te corresponde, ni un euro mas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS DARK -->
+  <section class="section bg-dark">
+    <div class="section-inner">
+      <span class="section-label">El contexto</span>
+      <h2>Por que esto importa ahora</h2>
+      <p class="intro-text">La presion regulatoria sobre los criptoactivos en Espana no ha hecho mas que crecer. Los datos del sector confirman por que la planificacion fiscal crypto ya no es opcional.</p>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Busquedas mensuales de "como declarar crypto" solo en Espana</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8x</div>
+          <div class="stat-label">Incremento en requerimientos de la AEAT sobre criptoactivos desde 2021</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2025</div>
+          <div class="stat-label">MiCA en plena implementacion. Nuevas obligaciones para empresas con criptoactivos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHORITY -->
+  <section class="section bg-white">
+    <div class="section-inner">
+      <span class="section-label">Quien hay detras</span>
+      <h2>Especialistas en fiscalidad digital y criptoactivos</h2>
+
+      <div class="authority-grid">
+        <div class="authority-logo">
+          <img src="https://nontaxes.com/wp-content/uploads/2023/03/NonTaxes-e1678131889243.jpg" alt="NonTaxes">
+          <div class="authority-spec">
+            <div class="spec-item">
+              <div class="spec-dot"></div>
+              <span class="spec-text">Fiscalidad en el Derecho Digital y criptoactivos</span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-dot"></div>
+              <span class="spec-text">Asesoramiento bajo normativa MiCA y regulacion AEAT</span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-dot"></div>
+              <span class="spec-text">Optimizacion fiscal para personas fisicas y empresas</span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-dot"></div>
+              <span class="spec-text">Servicio disponible en Espana y para no residentes</span>
+            </div>
+            <div class="spec-item">
+              <div class="spec-dot"></div>
+              <span class="spec-text">Equipo con experiencia en blockchain, NFTs y tokenizacion de activos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="authority-text">
+          <h3>NonTaxes: Asesoria Fiscal y Mercantil</h3>
+          <p>
+            NonTaxes es una asesoria especializada en la interseccion entre fiscalidad y el entorno digital. En un momento en que la regulacion de criptoactivos cambia cada trimestre, contar con un equipo que entiende la tecnologia tanto como la normativa marca la diferencia entre pagar lo correcto y pagar de mas, o de menos.
+          </p>
+          <p>
+            El equipo de NonTaxes trabaja con inversores particulares, autonomos y empresas que operan con criptoactivos, tokenes y activos digitales. No somos una asesoria generica que ha anadido "crypto" a su cartera: es nuestra especializacion desde el principio.
+          </p>
+          <p>
+            Publicamos contenido semanal sobre MiCA, regulacion de IA, proteccion de datos y fiscalidad digital. Si hay una novedad regulatoria que te afecta, nos adelantamos a ella.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECOND CTA -->
+  <div class="cta-section">
+    <span class="section-label" style="display:block; margin-bottom: 20px;">Acceso gratuito</span>
+    <h2>Obtener la Calculadora de Fiscalidad Crypto</h2>
+    <p>Introduce tu email y la recibes en menos de 5 minutos. Sin publicidad, sin compromiso. Solo la herramienta y contenido util sobre fiscalidad crypto.</p>
+
+    <div class="cta-form">
+      <div class="cta-form-row">
+        <input class="form-input" type="email" placeholder="Tu email" required>
+        <button class="form-submit" type="button">Enviar Ahora</button>
+      </div>
+      <p class="form-privacy" style="color: rgba(255,255,255,0.35);">Puedes darte de baja en cualquier momento.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="https://nontaxes.com/wp-content/uploads/2023/03/NonTaxes-e1678131889243.jpg" alt="NonTaxes">
+    </div>
+    <div class="footer-links">
+      <a href="https://nontaxes.com" target="_blank">nontaxes.com</a>
+      <a href="https://nontaxes.com/politica-de-privacidade/" target="_blank">Politica de Privacidad</a>
+      <a href="https://www.instagram.com/nontaxes_llc" target="_blank">Instagram</a>
+    </div>
+    <p class="footer-copy">2026 NonTaxes. Todos los derechos reservados. Asesoria Fiscal y Mercantil especializada en criptoactivos.</p>
+  </footer>
+
+  <script>
+    // Smooth form submit (placeholder behavior - integrate with email platform)
+    function handleSubmit(e) {
+      e.preventDefault();
+      var form = e.target;
+      var email = form.querySelector('[type="email"]').value;
+      if (email) {
+        var btn = form.querySelector('.form-submit');
+        btn.textContent = 'Enviando...';
+        btn.disabled = true;
+        setTimeout(function() {
+          btn.textContent = 'Calculadora Enviada!';
+          btn.style.background = '#2F5496';
+          form.querySelector('[type="text"]').value = '';
+          form.querySelector('[type="email"]').value = '';
+        }, 1000);
+      }
+    }
+
+    // Sticky nav shadow on scroll
+    window.addEventListener('scroll', function() {
+      var nav = document.querySelector('nav');
+      if (window.scrollY > 10) {
+        nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.4)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
